@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">DeskPet ESP32 Hardware Wiring Schematic</title>
+  <desc id="desc">Pin-to-pin wiring diagram connecting an ESP-WROOM-32 to an SSD1306 128x64 I2C OLED, DHT11 sensor with 5k pull-up resistor, Flying Fish MQ gas sensor via voltage divider to ADC1 GPIO 34, rotary encoder, and the ESP32 built-in Hall effect sensor.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #101014; }
+      .grid { stroke: rgba(243,239,230,0.04); stroke-width: 1; }
+      .frame { fill: #16161c; stroke: rgba(243,239,230,0.22); stroke-width: 1.5; }
+      .frame-esp { fill: #17181f; stroke: #d97757; stroke-width: 1.8; }
+      .frame-sub { fill: rgba(217,119,87,0.08); stroke: #d97757; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .divider-box { fill: #1d1716; stroke: #d97757; stroke-width: 1.2; }
+      .resistor { fill: #181a1f; stroke: #c9a66b; stroke-width: 1.4; }
+      .title { font: 600 18px "Space Grotesk", "Inter", system-ui, sans-serif; fill: #f3efe6; letter-spacing: 0.04em; }
+      .subtitle { font: 500 11px "JetBrains Mono", ui-monospace, monospace; fill: #8f8a80; letter-spacing: 0.08em; }
+      .mod-title { font: 600 13px "JetBrains Mono", ui-monospace, monospace; fill: #f3efe6; letter-spacing: 0.05em; }
+      .mod-sub { font: 400 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #9e998e; }
+      .pin { font: 500 11px "JetBrains Mono", ui-monospace, monospace; fill: #d8d3c8; }
+      .pin-accent { font: 600 11px "JetBrains Mono", ui-monospace, monospace; fill: #d97757; }
+      .pin-ok { font: 600 11px "JetBrains Mono", ui-monospace, monospace; fill: #7ea896; }
+      .pin-gold { font: 600 11px "JetBrains Mono", ui-monospace, monospace; fill: #c9a66b; }
+      .wire-i2c { fill: none; stroke: #7ea896; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-sig { fill: none; stroke: #f3efe6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+      .wire-5v { fill: none; stroke: #d97757; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-3v3 { fill: none; stroke: #c9a66b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { fill: none; stroke: #6e6c66; stroke-width: 1.6; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+      .node-i2c { fill: #7ea896; }
+      .node-sig { fill: #f3efe6; }
+      .node-5v { fill: #d97757; }
+      .node-3v3 { fill: #c9a66b; }
+      .node-gnd { fill: #6e6c66; }
+      .warn-bg { fill: rgba(217,119,87,0.10); stroke: rgba(217,119,87,0.45); stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Canvas & Subtle Grid -->
+  <rect class="bg" width="1120" height="680" rx="14"/>
+  <g>
+    <line class="grid" x1="0" y1="80" x2="1120" y2="80"/>
+    <line class="grid" x1="0" y1="160" x2="1120" y2="160"/>
+    <line class="grid" x1="0" y1="240" x2="1120" y2="240"/>
+    <line class="grid" x1="0" y1="320" x2="1120" y2="320"/>
+    <line class="grid" x1="0" y1="400" x2="1120" y2="400"/>
+    <line class="grid" x1="0" y1="480" x2="1120" y2="480"/>
+    <line class="grid" x1="0" y1="560" x2="1120" y2="560"/>
+    <line class="grid" x1="160" y1="0" x2="160" y2="680"/>
+    <line class="grid" x1="320" y1="0" x2="320" y2="680"/>
+    <line class="grid" x1="480" y1="0" x2="480" y2="680"/>
+    <line class="grid" x1="640" y1="0" x2="640" y2="680"/>
+    <line class="grid" x1="800" y1="0" x2="800" y2="680"/>
+    <line class="grid" x1="960" y1="0" x2="960" y2="680"/>
+  </g>
+
+  <!-- Header -->
+  <text x="40" y="42" class="title">DESKPET // ESP32 HARDWARE WIRING SCHEMATIC</text>
+  <text x="40" y="62" class="subtitle">ESP-WROOM-32 · 3.3V LOGIC · COMMON GND · ADC1 ISOLATED FOR WI-FI</text>
+
+  <!-- Legend -->
+  <g transform="translate(650, 34)">
+    <line x1="0" y1="8" x2="22" y2="8" class="wire-5v"/>
+    <text x="28" y="12" class="mod-sub">5V / MQ ANALOG</text>
+    <line x1="138" y1="8" x2="160" y2="8" class="wire-3v3"/>
+    <text x="166" y="12" class="mod-sub">3.3V RAIL</text>
+    <line x1="242" y1="8" x2="264" y2="8" class="wire-i2c"/>
+    <text x="270" y="12" class="mod-sub">I2C / DATA</text>
+    <line x1="354" y1="8" x2="376" y2="8" class="wire-gnd"/>
+    <text x="382" y="12" class="mod-sub">GND</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- CENTER: ESP32 DEVKIT -->
+  <!-- =================================================================== -->
+  <g transform="translate(415, 118)">
+    <rect class="frame-esp" width="290" height="440" rx="14"/>
+    <text x="145" y="34" text-anchor="middle" class="mod-title">ESP32 (ESP-WROOM-32)</text>
+    <text x="145" y="52" text-anchor="middle" class="mod-sub">DEVKIT · 3.3V GPIO LOGIC</text>
+
+    <!-- Internal Hall Sensor Block -->
+    <rect class="frame-sub" x="58" y="72" width="174" height="58" rx="8"/>
+    <text x="145" y="96" text-anchor="middle" class="pin-accent">BUILT-IN HALL SENSOR</text>
+    <text x="145" y="114" text-anchor="middle" class="mod-sub">Internal die · Zero wiring</text>
+
+    <!-- Left Rail Pins -->
+    <circle cx="0" cy="175" r="4.5" class="node-5v"/>
+    <text x="14" y="179" class="pin-accent">5V / VIN</text>
+
+    <circle cx="0" cy="245" r="4.5" class="node-5v"/>
+    <text x="14" y="249" class="pin-accent">GPIO 34 (ADC1)</text>
+
+    <circle cx="0" cy="300" r="4.5" class="node-sig"/>
+    <text x="14" y="304" class="pin">GPIO 5 (D0 opt)</text>
+
+    <circle cx="0" cy="365" r="4.5" class="node-3v3"/>
+    <text x="14" y="369" class="pin-gold">3V3</text>
+
+    <circle cx="0" cy="405" r="4.5" class="node-gnd"/>
+    <text x="14" y="409" class="pin">GND</text>
+
+    <!-- Right Rail Pins -->
+    <circle cx="290" cy="155" r="4.5" class="node-i2c"/>
+    <text x="276" y="159" text-anchor="end" class="pin-ok">GPIO 21 (SDA)</text>
+
+    <circle cx="290" cy="190" r="4.5" class="node-i2c"/>
+    <text x="276" y="194" text-anchor="end" class="pin-ok">GPIO 22 (SCL)</text>
+
+    <circle cx="290" cy="255" r="4.5" class="node-i2c"/>
+    <text x="276" y="259" text-anchor="end" class="pin-ok">GPIO 4 (DHT)</text>
+
+    <circle cx="290" cy="325" r="4.5" class="node-sig"/>
+    <text x="276" y="329" text-anchor="end" class="pin">GPIO 18 (CLK)</text>
+
+    <circle cx="290" cy="360" r="4.5" class="node-sig"/>
+    <text x="276" y="364" text-anchor="end" class="pin">GPIO 19 (DT)</text>
+
+    <circle cx="290" cy="395" r="4.5" class="node-sig"/>
+    <text x="276" y="399" text-anchor="end" class="pin">GPIO 15 (SW)</text>
+
+    <circle cx="290" cy="422" r="4.5" class="node-3v3"/>
+    <text x="276" y="426" text-anchor="end" class="pin-gold">3V3 / GND BUS</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LEFT: FLYING FISH MQ GAS MODULE -->
+  <!-- =================================================================== -->
+  <g transform="translate(40, 155)">
+    <rect class="frame" width="225" height="230" rx="12"/>
+    <text x="18" y="30" class="mod-title">MQ GAS MODULE</text>
+    <text x="18" y="48" class="mod-sub">Flying Fish · 60s warmup</text>
+    <text x="18" y="64" class="mod-sub">Heater ~150-200mA @ 5V</text>
+
+    <circle cx="225" cy="138" r="4" class="node-5v"/>
+    <text x="212" y="142" text-anchor="end" class="pin-accent">VCC (5V)</text>
+
+    <circle cx="225" cy="175" r="4" class="node-5v"/>
+    <text x="212" y="179" text-anchor="end" class="pin-accent">A0 (Analog)</text>
+
+    <circle cx="225" cy="208" r="4" class="node-sig"/>
+    <text x="212" y="212" text-anchor="end" class="pin">D0 (Unused)</text>
+
+    <circle cx="112" cy="230" r="4" class="node-gnd"/>
+    <text x="112" y="220" text-anchor="middle" class="mod-sub">GND</text>
+  </g>
+
+  <!-- Voltage Divider Callout (MQ A0 -> GPIO 34) -->
+  <g transform="translate(290, 342)">
+    <rect class="divider-box" width="98" height="42" rx="6"/>
+    <text x="49" y="18" text-anchor="middle" class="pin-accent">DIVIDER</text>
+    <text x="49" y="33" text-anchor="middle" class="mod-sub">5V → ≤3.3V</text>
+  </g>
+
+  <!-- MQ Wires -->
+  <path class="wire-5v" d="M 265 293 L 415 293"/>
+  <path class="wire-5v" d="M 265 330 L 280 330 L 280 363 L 290 363"/>
+  <path class="wire-5v" d="M 388 363 L 415 363"/>
+  <path class="wire-sig" d="M 265 363 L 274 363 L 274 418 L 415 418"/>
+  <path class="wire-gnd" d="M 152 385 L 152 523 L 415 523"/>
+
+  <!-- =================================================================== -->
+  <!-- TOP RIGHT: SSD1306 OLED -->
+  <!-- =================================================================== -->
+  <g transform="translate(845, 118)">
+    <rect class="frame" width="235" height="142" rx="12"/>
+    <text x="18" y="30" class="mod-title">SSD1306 OLED</text>
+    <text x="18" y="48" class="mod-sub">128×64 I2C · 0x3C (0x3D)</text>
+
+    <circle cx="0" cy="72" r="4" class="node-i2c"/>
+    <text x="12" y="76" class="pin-ok">SDA</text>
+
+    <circle cx="0" cy="98" r="4" class="node-i2c"/>
+    <text x="12" y="102" class="pin-ok">SCL</text>
+
+    <circle cx="0" cy="122" r="4" class="node-3v3"/>
+    <text x="12" y="126" class="pin-gold">VCC (3V3) · GND</text>
+  </g>
+
+  <!-- OLED Wires -->
+  <path class="wire-i2c" d="M 705 273 L 760 273 L 760 190 L 845 190"/>
+  <path class="wire-i2c" d="M 705 308 L 775 308 L 775 216 L 845 216"/>
+  <path class="wire-3v3" d="M 705 540 L 796 540 L 796 240 L 845 240"/>
+
+  <!-- =================================================================== -->
+  <!-- MID RIGHT: DHT11 SENSOR + 5K PULL-UP -->
+  <!-- =================================================================== -->
+  <g transform="translate(845, 290)">
+    <rect class="frame" width="235" height="120" rx="12"/>
+    <text x="18" y="30" class="mod-title">DHT11 SENSOR</text>
+    <text x="18" y="48" class="mod-sub">Temp/Hum · -2.0°C offset</text>
+
+    <circle cx="0" cy="83" r="4" class="node-i2c"/>
+    <text x="12" y="87" class="pin-ok">DATA (3V3 + GND)</text>
+  </g>
+
+  <!-- DHT11 Wire + 5k Pullup Resistor -->
+  <path class="wire-i2c" d="M 705 373 L 845 373"/>
+  <path class="wire-3v3" d="M 796 373 L 796 348"/>
+  <rect class="resistor" x="771" y="328" width="50" height="20" rx="4"/>
+  <text x="796" y="342" text-anchor="middle" class="pin-gold">5 kΩ</text>
+  <circle cx="796" cy="373" r="3.5" class="node-i2c"/>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM RIGHT: ROTARY ENCODER + SWITCH -->
+  <!-- =================================================================== -->
+  <g transform="translate(845, 434)">
+    <rect class="frame" width="235" height="134" rx="12"/>
+    <text x="18" y="30" class="mod-title">ROTARY ENCODER</text>
+    <text x="18" y="48" class="mod-sub">Screens + Timer + Poke</text>
+
+    <circle cx="0" cy="68" r="4" class="node-sig"/>
+    <text x="12" y="72" class="pin">CLK</text>
+
+    <circle cx="0" cy="92" r="4" class="node-sig"/>
+    <text x="12" y="96" class="pin">DT</text>
+
+    <circle cx="0" cy="116" r="4" class="node-sig"/>
+    <text x="12" y="120" class="pin">SW (internal pull-up)</text>
+  </g>
+
+  <!-- Encoder Wires -->
+  <path class="wire-sig" d="M 705 443 L 750 443 L 750 502 L 845 502"/>
+  <path class="wire-sig" d="M 705 478 L 740 478 L 740 526 L 845 526"/>
+  <path class="wire-sig" d="M 705 513 L 730 513 L 730 550 L 845 550"/>
+
+  <!-- Safety Callout Banner -->
+  <g transform="translate(40, 594)">
+    <rect class="warn-bg" width="1040" height="54" rx="10"/>
+    <text x="20" y="24" class="pin-accent">3.3V LOGIC GUARDRAIL:</text>
+    <text x="195" y="24" class="pin">Power OLED, DHT11 &amp; Encoder from 3V3; tie all GNDs together. MQ heater needs 5V (~150–200 mA)—</text>
+    <text x="20" y="43" class="mod-sub">step MQ A0/D0 down with a resistor voltage divider if output exceeds 3.3V. Always keep MQ A0 on ADC1 (GPIO 32–39) so Wi-Fi never blocks ADC reads.</text>
+  </g>
+</svg>
