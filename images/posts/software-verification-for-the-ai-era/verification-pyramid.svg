@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Defense-in-Depth Software Verification Stack for the AI Era</title>
+  <desc id="desc">Layered verification pipeline filtering untrusted AI-generated code through static types, property-based and differential testing, coverage-guided fuzzing, mutation testing, and formal verification.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .panel { fill: #151820; stroke: #272c38; stroke-width: 1; }
+      .title { font: 700 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .subtitle { font: 400 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #9ba3b4; }
+      .layer-title { font: 700 13px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .layer-tools { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5eead4; }
+      .layer-desc { font: 400 11.5px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #c6cddb; }
+      .tag { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e8e2d5; }
+      .warn-tag { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2956e; }
+      .arrow { stroke: #647087; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#647087" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="500" rx="12" class="bg" />
+  <text x="28" y="34" class="title">The AI-Era Verification Stack: Treat Generated Code as Untrusted Input</text>
+  <text x="28" y="54" class="subtitle">Each layer eliminates a class of bugs that plausible, fluent LLM code routinely smuggles past human review and example tests.</text>
+
+  <!-- Input Banner -->
+  <rect x="24" y="74" width="1072" height="44" rx="8" fill="#241914" stroke="#c87a56" stroke-width="1.2" />
+  <text x="44" y="101" class="warn-tag">UNTRUSTED CANDIDATE ARTIFACT:</text>
+  <text x="268" y="101" class="layer-desc">High-volume AI-generated implementation + candidate tests (fluent syntax, statistical likelihood ≠ logical soundness)</text>
+
+  <line x1="560" y1="118" x2="560" y2="136" class="arrow" marker-end="url(#arr)" />
+
+  <!-- Layer 1 -->
+  <rect x="24" y="138" width="1072" height="58" rx="8" class="panel" />
+  <rect x="38" y="152" width="30" height="30" rx="6" fill="#22303c" stroke="#5eead4" stroke-opacity="0.5" />
+  <text x="48" y="172" class="tag">L1</text>
+  <text x="84" y="162" class="layer-title">Strict Types, Linters &amp; Static Analysis</text>
+  <text x="84" y="181" class="layer-desc">Eliminates invalid states, null dereferences, lifetime errors, and injection sinks before execution.</text>
+  <text x="720" y="162" class="layer-tools">Rust / TypeScript strict / mypy / Semgrep</text>
+  <text x="720" y="181" class="tag">COST: Milliseconds · SCOPE: Every commit</text>
+
+  <!-- Layer 2 -->
+  <rect x="24" y="206" width="1072" height="58" rx="8" class="panel" />
+  <rect x="38" y="220" width="30" height="30" rx="6" fill="#1c3032" stroke="#5eead4" stroke-opacity="0.6" />
+  <text x="48" y="240" class="tag">L2</text>
+  <text x="84" y="230" class="layer-title">Property-Based &amp; Differential Testing</text>
+  <text x="84" y="249" class="layer-desc">Tests universal invariants across thousands of shrunk inputs; cross-checks against a trusted reference oracle.</text>
+  <text x="720" y="230" class="layer-tools">Hypothesis / fast-check / proptest</text>
+  <text x="720" y="249" class="tag">COST: Seconds · SCOPE: Core logic &amp; parsers</text>
+
+  <!-- Layer 3 -->
+  <rect x="24" y="274" width="1072" height="58" rx="8" class="panel" />
+  <rect x="38" y="288" width="30" height="30" rx="6" fill="#18332f" stroke="#2dd4bf" stroke-opacity="0.7" />
+  <text x="48" y="308" class="tag">L3</text>
+  <text x="84" y="298" class="layer-title">Coverage-Guided &amp; AI-Harness Fuzzing</text>
+  <text x="84" y="317" class="layer-desc">Attacks parsers, serialization, and state machines continuously to uncover crashes, panics, and OOMs.</text>
+  <text x="720" y="298" class="layer-tools">libFuzzer / AFL++ / OSS-Fuzz-Gen</text>
+  <text x="720" y="317" class="tag">COST: Minutes–Continuous · SCOPE: Boundaries</text>
+
+  <!-- Layer 4 -->
+  <rect x="24" y="342" width="1072" height="58" rx="8" class="panel" />
+  <rect x="38" y="356" width="30" height="30" rx="6" fill="#2b261d" stroke="#f59e0b" stroke-opacity="0.7" />
+  <text x="48" y="376" class="tag">L4</text>
+  <text x="84" y="366" class="layer-title">Mutation Testing Gate (Testing the Tests)</text>
+  <text x="84" y="385" class="layer-desc">Seeds faults into production code to reject vacuous AI-written tests that inflate coverage without catching bugs.</text>
+  <text x="720" y="366" class="layer-tools">mutmut / Stryker / cargo-mutants / Meta ACH</text>
+  <text x="720" y="385" class="tag">COST: Minutes (PR/Nightly) · SCOPE: Diffs</text>
+
+  <!-- Layer 5 -->
+  <rect x="24" y="410" width="1072" height="66" rx="8" fill="#132220" stroke="#2dd4bf" stroke-width="1.2" />
+  <rect x="38" y="427" width="30" height="30" rx="6" fill="#2dd4bf" />
+  <text x="48" y="447" style="font: 700 10.5px ui-monospace, monospace; fill: #0e1014;">L5</text>
+  <text x="84" y="436" class="layer-title">Formal Methods &amp; Machine-Checked Proofs (AI-Assisted)</text>
+  <text x="84" y="455" class="layer-desc">Mathematically proves safety, liveness, and absence of UB; LLMs draft proofs, deterministic checkers cannot be fooled.</text>
+  <text x="720" y="436" class="layer-tools">TLA+ / Dafny / AWS Kani / Verus / Lean 4</text>
+  <text x="720" y="455" class="tag">COST: Targeted · SCOPE: Protocols &amp; invariants</text>
+</svg>

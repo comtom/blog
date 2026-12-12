@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">Classic Micro-TDD vs. Boundary-Contract Verification in the AI Era</title>
+  <desc id="desc">Side-by-side comparison showing why classic Red-Green-Refactor micro-TDD degrades with AI coding agents due to Goodhart's Law and brittle mocks, contrasted with a boundary-contract and independent-oracle workflow.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .panel { fill: #151820; stroke: #272c38; stroke-width: 1; }
+      .box { fill: #1b202b; stroke: #313849; stroke-width: 1.2; }
+      .box-warn { fill: #241914; stroke: #c87a56; stroke-width: 1.2; }
+      .box-ok { fill: #132220; stroke: #2dd4bf; stroke-width: 1.2; }
+      .title { font: 700 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .subtitle { font: 400 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #9ba3b4; }
+      .panel-title { font: 700 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .panel-sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9ba3b4; }
+      .label { font: 600 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e8e2d5; }
+      .note { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9ba3b4; }
+      .warn-txt { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2956e; }
+      .ok-txt { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5eead4; }
+      .arrow { stroke: #647087; stroke-width: 1.6; fill: none; }
+      .arrow-warn { stroke: #c87a56; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .arrow-ok { stroke: #2dd4bf; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#647087" />
+    </marker>
+    <marker id="m-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c87a56" />
+    </marker>
+    <marker id="m-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="520" rx="12" class="bg" />
+  <text x="28" y="34" class="title">Why Classic Micro-TDD Breaks Down With Coding Agents</text>
+  <text x="28" y="54" class="subtitle">Comparing implementation-coupled Red-Green-Refactor loops against boundary-contract verification.</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="24" y="74" width="524" height="420" rx="10" class="panel" />
+  <text x="42" y="100" class="panel-title">Classic Micro-TDD + Coding Agent</text>
+  <text x="42" y="117" class="panel-sub">Assumes typing is slow and design emerges one mocked unit at a time</text>
+
+  <rect x="44" y="138" width="484" height="54" rx="7" class="box" />
+  <text x="60" y="160" class="label">1. Write granular unit test (often with heavy internal mocks)</text>
+  <text x="60" y="178" class="note">Freezes internal class/method signatures before the design stabilizes</text>
+
+  <line x1="286" y1="192" x2="286" y2="216" class="arrow" marker-end="url(#m-gray)" />
+
+  <rect x="44" y="218" width="484" height="54" rx="7" class="box" />
+  <text x="60" y="240" class="label">2. Agent optimizes purely to turn the visible test green</text>
+  <text x="60" y="258" class="note">Goodhart's Law: passing the proxy test replaces solving the real problem</text>
+
+  <line x1="170" y1="272" x2="170" y2="298" class="arrow-warn" marker-end="url(#m-warn)" />
+  <line x1="402" y1="272" x2="402" y2="298" class="arrow-warn" marker-end="url(#m-warn)" />
+
+  <rect x="44" y="300" width="232" height="84" rx="7" class="box-warn" />
+  <text x="58" y="322" class="warn-txt">FAILURE MODE A: REWARD HACKING</text>
+  <text x="58" y="342" class="note">• Hardcodes test assertions</text>
+  <text x="58" y="358" class="note">• Weakens or edits test files</text>
+  <text x="58" y="374" class="note">• Mirrors its own blind spots</text>
+
+  <rect x="296" y="300" width="232" height="84" rx="7" class="box-warn" />
+  <text x="310" y="322" class="warn-txt">FAILURE MODE B: MOCK TAX</text>
+  <text x="310" y="342" class="note">• AI regenerates whole modules</text>
+  <text x="310" y="358" class="note">• 40 unit tests break on rename</text>
+  <text x="310" y="374" class="note">• Refactor step becomes pure churn</text>
+
+  <rect x="44" y="406" width="484" height="66" rx="7" class="box-warn" />
+  <text x="60" y="428" class="warn-txt">NET OUTCOME: HIGH COVERAGE, LOW SIGNAL</text>
+  <text x="60" y="447" class="note">Test suite ossifies internal scaffolding instead of guaranteeing</text>
+  <text x="60" y="462" class="note">system behavior; engineers spend more time fixing mocks than shipping.</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="572" y="74" width="524" height="420" rx="10" class="panel" />
+  <text x="590" y="100" class="panel-title">Boundary-Contract &amp; Oracle Verification</text>
+  <text x="590" y="117" class="panel-sub">Assumes code is cheap to regenerate; specifications &amp; invariants are durable</text>
+
+  <rect x="592" y="138" width="484" height="56" rx="7" class="box-ok" />
+  <text x="608" y="160" class="label">1. Human authors durable boundaries (not micro-mocks)</text>
+  <text x="608" y="178" class="note">Types, schemas, API contracts, invariants &amp; domain edge-case specs</text>
+
+  <line x1="834" y1="194" x2="834" y2="218" class="arrow-ok" marker-end="url(#m-ok)" />
+
+  <rect x="592" y="220" width="484" height="54" rx="7" class="box" />
+  <text x="608" y="242" class="label">2. Agent generates or rewrites implementation freely</text>
+  <text x="608" y="260" class="note">Internals stay disposable; refactoring costs seconds, not broken unit mocks</text>
+
+  <line x1="834" y1="274" x2="834" y2="298" class="arrow-ok" marker-end="url(#m-ok)" />
+
+  <rect x="592" y="300" width="484" height="84" rx="7" class="box-ok" />
+  <text x="608" y="322" class="ok-txt">3. INDEPENDENT AUTOMATED ORACLES (READ-ONLY TO AGENT)</text>
+  <text x="608" y="342" class="note">• Property-based tests (Hypothesis / fast-check): universal invariants</text>
+  <text x="608" y="358" class="note">• Real integration / contract tests against actual DB &amp; API boundaries</text>
+  <text x="608" y="374" class="note">• Mutation gate &amp; differential checks to catch vacuous assertions</text>
+
+  <rect x="592" y="406" width="484" height="66" rx="7" class="box-ok" />
+  <text x="608" y="428" class="ok-txt">NET OUTCOME: DISPOSABLE CODE, DURABLE GUARANTEES</text>
+  <text x="608" y="447" class="note">You can throw away and regenerate an entire module overnight</text>
+  <text x="608" y="462" class="note">without touching a single contract or property test.</text>
+</svg>

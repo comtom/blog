@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">Production Data Quality Assurance Pipeline: Profiling, Contracts, and Checkpoints</title>
+  <desc id="desc">Architecture diagram showing how fg-data-profiling discovers dataset statistics and bootstraps Great Expectations suites, which run via ValidationDefinitions and Checkpoints to gate warehouse tables or quarantine broken batches.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .panel { fill: #151820; stroke: #272c38; stroke-width: 1; }
+      .box { fill: #1b202b; stroke: #313849; stroke-width: 1.2; }
+      .box-ok { fill: #132220; stroke: #2dd4bf; stroke-width: 1.2; }
+      .box-warn { fill: #241914; stroke: #c87a56; stroke-width: 1.2; }
+      .title { font: 700 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .subtitle { font: 400 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #9ba3b4; }
+      .stage { font: 700 12.5px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .kicker { font: 700 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5eead4; }
+      .kicker-w { font: 700 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2956e; }
+      .note { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9ba3b4; }
+      .arrow { stroke: #647087; stroke-width: 1.8; fill: none; }
+      .arrow-ok { stroke: #2dd4bf; stroke-width: 1.8; fill: none; }
+      .arrow-w { stroke: #c87a56; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="a-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#647087" />
+    </marker>
+    <marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+    </marker>
+    <marker id="a-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c87a56" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="480" rx="12" class="bg" />
+  <text x="28" y="34" class="title">From Discovery to Enforcement: The Data Quality Assurance Loop</text>
+  <text x="28" y="54" class="subtitle">Separating exploratory profiling (fg-data-profiling) from deterministic CI/pipeline enforcement (Great Expectations 1.x / Pandera / SodaCL).</text>
+
+  <!-- Top Row: Discovery & Bootstrap -->
+  <rect x="24" y="76" width="1072" height="148" rx="10" class="panel" />
+  <text x="42" y="100" class="kicker">PHASE 1 · DISCOVERY &amp; CONTRACT BOOTSTRAPPING (OFFLINE / EDA)</text>
+
+  <rect x="42" y="116" width="230" height="90" rx="8" class="box" />
+  <text x="58" y="140" class="stage">1. Raw Sample / Snapshot</text>
+  <text x="58" y="160" class="note">CSV, Parquet, SQL table,</text>
+  <text x="58" y="176" class="note">Spark / Pandas DataFrame</text>
+  <text x="58" y="194" class="note">with unknown anomalies</text>
+
+  <line x1="272" y1="161" x2="310" y2="161" class="arrow" marker-end="url(#a-g)" />
+
+  <rect x="314" y="116" width="330" height="90" rx="8" class="box-ok" />
+  <text x="330" y="140" class="stage">2. fg-data-profiling (ProfileReport)</text>
+  <text x="330" y="160" class="note">• Distributions, nulls, duplicates, skew</text>
+  <text x="330" y="176" class="note">• Correlations (Pearson, Spearman, Phi_k)</text>
+  <text x="330" y="194" class="note">• Automated alerts + HTML/JSON report</text>
+
+  <line x1="644" y1="161" x2="682" y2="161" class="arrow-ok" marker-end="url(#a-t)" />
+
+  <rect x="686" y="116" width="390" height="90" rx="8" class="box" />
+  <text x="702" y="140" class="stage">3. Human-Curated Data Contract</text>
+  <text x="702" y="160" class="note">• profile.to_expectation_suite() draft</text>
+  <text x="702" y="176" class="note">• Prune noisy rules; keep DAMA 6 dimensions</text>
+  <text x="702" y="194" class="note">• Version ExpectationSuite / Pandera in Git</text>
+
+  <!-- Connector between Phase 1 and Phase 2 -->
+  <line x1="881" y1="206" x2="881" y2="246" class="arrow-ok" marker-end="url(#a-t)" />
+  <text x="894" y="232" class="note">Committed ExpectationSuite</text>
+
+  <!-- Bottom Row: Production Enforcement -->
+  <rect x="24" y="248" width="1072" height="208" rx="10" class="panel" />
+  <text x="42" y="272" class="kicker">PHASE 2 · PRODUCTION ENFORCEMENT (EVERY BATCH / PIPELINE RUN)</text>
+
+  <rect x="42" y="294" width="210" height="136" rx="8" class="box" />
+  <text x="58" y="318" class="stage">Incoming Batch</text>
+  <text x="58" y="340" class="note">BatchDefinition:</text>
+  <text x="58" y="358" class="note">• Daily partition</text>
+  <text x="58" y="374" class="note">• CDC micro-batch</text>
+  <text x="58" y="390" class="note">• ML training split</text>
+  <text x="58" y="410" class="note">• Feature table</text>
+
+  <line x1="252" y1="362" x2="290" y2="362" class="arrow" marker-end="url(#a-g)" />
+
+  <rect x="294" y="294" width="350" height="136" rx="8" class="box-ok" />
+  <text x="310" y="318" class="stage">Great Expectations 1.x Checkpoint</text>
+  <text x="310" y="340" class="note">ValidationDefinition(Batch + Suite):</text>
+  <text x="310" y="358" class="note">• Schema &amp; type validity (Validity)</text>
+  <text x="310" y="374" class="note">• Null &amp; PK checks (Completeness/Uniq.)</text>
+  <text x="310" y="390" class="note">• Range, freshness &amp; drift (PSI / KS)</text>
+  <text x="310" y="410" class="note">• Emits ValidationResult + Data Docs</text>
+
+  <!-- Pass branch -->
+  <path d="M 644 334 L 710 334" class="arrow-ok" marker-end="url(#a-t)" />
+  <text x="656" y="326" class="kicker">PASS</text>
+  <rect x="714" y="294" width="362" height="62" rx="8" class="box-ok" />
+  <text x="730" y="317" class="stage">Promote to Trusted Tables &amp; ML Features</text>
+  <text x="730" y="337" class="note">Publish Data Docs · Update lineage metadata</text>
+
+  <!-- Fail branch -->
+  <path d="M 644 396 L 710 396" class="arrow-w" marker-end="url(#a-w)" />
+  <text x="656" y="388" class="kicker-w">FAIL</text>
+  <rect x="714" y="368" width="362" height="62" rx="8" class="box-warn" />
+  <text x="730" y="391" class="stage">Circuit Breaker / Dead-Letter Quarantine</text>
+  <text x="730" y="411" class="note">Halt downstream jobs · Alert Slack/PagerDuty</text>
+</svg>
