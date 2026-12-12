@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">VOX-01 vs VOX-02 Side-by-Side Latency Waterfall</title>
+  <desc id="desc">Side-by-side latency waterfall comparing VOX-01 local browser WASM CPU execution against VOX-02 GPU server streaming pipeline on a shared 0 to 2800 millisecond scale.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .panel { fill: #151820; stroke: #272c38; stroke-width: 1; }
+      .title { font: 700 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .subtitle { font: 400 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #9ba3b4; }
+      .panel-title { font: 700 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .panel-sub { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9ba3b4; }
+      .stage { font: 600 11.5px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #d8dce6; }
+      .stage-note { font: 400 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #848d9f; }
+      .axis { font: 400 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7c8598; }
+      .bar-lbl { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0e1014; }
+      .bar-lbl-light { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e6eaf2; }
+      .callout { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .grid { stroke: #232836; stroke-width: 1; }
+      .divider { stroke: #2d3445; stroke-width: 1; stroke-dasharray: 4 4; }
+    </style>
+    <pattern id="hatch-teal" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#2dd4bf" fill-opacity="0.16" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2dd4bf" stroke-width="1.5" stroke-opacity="0.55" />
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f59e0b" fill-opacity="0.18" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="0" y="0" width="1120" height="560" rx="12" class="bg" />
+
+  <!-- Header -->
+  <text x="28" y="34" class="title">End-to-End Voice Latency Waterfall: VOX-01 (Browser WASM) vs. VOX-02 (GPU Streaming)</text>
+  <text x="28" y="54" class="subtitle">Shared timeline from user speech end (0 ms) to First Audio Playback. Scale: 0–2,800 ms (1 px = 8 ms inside each panel).</text>
+
+  <!-- ==================== LEFT PANEL: VOX-01 ==================== -->
+  <rect x="24" y="72" width="526" height="422" rx="10" class="panel" />
+  <text x="40" y="98" class="panel-title">VOX-01 · Local-First Browser WASM (CPU)</text>
+  <text x="40" y="115" class="panel-sub">Serial batch per stage · Adaptive small models ($0 GPU)</text>
+
+  <!-- Left Grid (x=176 is 0ms, width=350px => 2800ms, so 100ms = 12.5px) -->
+  <g>
+    <line x1="176" y1="132" x2="176" y2="416" class="grid" />
+    <line x1="238.5" y1="132" x2="238.5" y2="416" class="grid" />
+    <line x1="301" y1="132" x2="301" y2="416" class="grid" />
+    <line x1="363.5" y1="132" x2="363.5" y2="416" class="grid" />
+    <line x1="426" y1="132" x2="426" y2="416" class="grid" />
+    <line x1="488.5" y1="132" x2="488.5" y2="416" class="grid" />
+    <text x="176" y="432" text-anchor="middle" class="axis">0</text>
+    <text x="238.5" y="432" text-anchor="middle" class="axis">500</text>
+    <text x="301" y="432" text-anchor="middle" class="axis">1000</text>
+    <text x="363.5" y="432" text-anchor="middle" class="axis">1500</text>
+    <text x="426" y="432" text-anchor="middle" class="axis">2000</text>
+    <text x="488.5" y="432" text-anchor="middle" class="axis">2500 ms</text>
+  </g>
+
+  <!-- Left Stage 1: VAD Silence Endpoint (0..400ms -> x=176..226, w=50) -->
+  <text x="40" y="156" class="stage">1. VAD Endpoint</text>
+  <text x="40" y="170" class="stage-note">Silero ONNX-Web</text>
+  <rect x="176" y="144" width="50" height="24" rx="4" fill="#64748b" />
+  <text x="201" y="160" text-anchor="middle" class="bar-lbl-light">400ms</text>
+
+  <!-- Left Stage 2: STT Whisper WASM -->
+  <!-- Fast tier: whisper-tiny.en 360ms (400..760ms -> x=226..271, w=45) -->
+  <!-- Quality tier: whisper-base.en 850ms (400..1250ms -> x=226..332.25, w=106.25) -->
+  <text x="40" y="206" class="stage">2. STT (Batch)</text>
+  <text x="40" y="220" class="stage-note">Whisper base / tiny</text>
+  <rect x="226" y="190" width="106.25" height="20" rx="4" fill="#d97706" />
+  <text x="279" y="204" text-anchor="middle" class="bar-lbl">base.en ~850ms</text>
+  <rect x="226" y="213" width="45" height="14" rx="3" fill="#fbbf24" />
+  <text x="276" y="224" class="axis">tiny.en ~360ms</text>
+
+  <!-- Left Stage 3: LLM TTFT (1250..1750ms -> x=332.25..394.75, w=62.5) -->
+  <text x="40" y="258" class="stage">3. LLM TTFT</text>
+  <text x="40" y="272" class="stage-note">Remote SSE API</text>
+  <rect x="332.25" y="246" width="62.5" height="24" rx="4" fill="#818cf8" />
+  <text x="363.5" y="262" text-anchor="middle" class="bar-lbl">~500ms</text>
+
+  <!-- Left Stage 4: Clause Buffer (1750..1810ms -> x=394.75..402.25, w=7.5) -->
+  <text x="40" y="308" class="stage">4. Clause Split</text>
+  <text x="40" y="322" class="stage-note">SentenceChunker</text>
+  <rect x="394.75" y="296" width="8.5" height="24" rx="3" fill="#c084fc" />
+  <text x="409" y="312" class="axis">~60ms</text>
+
+  <!-- Left Stage 5: TTS Synthesis (Blocking full chunk on CPU) -->
+  <!-- Kokoro-82M: 1810..2710ms -> x=402.25..514.75, w=112.5 (900ms blocking) -->
+  <!-- Tiny-Voca alt: +120ms after fast path -->
+  <text x="40" y="356" class="stage">5. TTS (CPU)</text>
+  <text x="40" y="370" class="stage-note">Kokoro / Tiny-Voca</text>
+  <rect x="402.25" y="342" width="112.5" height="20" rx="4" fill="#ef4444" />
+  <text x="458.5" y="356" text-anchor="middle" class="bar-lbl-light">Kokoro ~900ms</text>
+  <rect x="226" y="366" width="115" height="14" rx="3" fill="#232836" stroke="#3b4254" stroke-dasharray="3 2" />
+  <rect x="341" y="366" width="15" height="14" rx="3" fill="#f87171" />
+  <text x="362" y="377" class="axis">Tiny-Voca (~120ms)</text>
+
+  <!-- Left First Audio Markers -->
+  <!-- Fast tier marker at 1440ms -> x = 176 + 180 = 356 -->
+  <line x1="356" y1="132" x2="356" y2="416" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3" />
+  <!-- Quality tier marker at 2710ms -> x = 176 + 338.75 = 514.75 -->
+  <line x1="514.75" y1="132" x2="514.75" y2="416" stroke="#ef4444" stroke-width="2" />
+
+  <!-- Left Summary Box -->
+  <rect x="40" y="444" width="494" height="38" rx="6" fill="#10131a" stroke="#272c38" />
+  <text x="52" y="460" class="callout" fill="#fbbf24">Fast CPU tier (tiny.en + Tiny-Voca): ~1,440 ms TTFA (lower fidelity)</text>
+  <text x="52" y="475" class="callout" fill="#f87171">Natural CPU tier (base.en + Kokoro): ~2,710 ms TTFA (serial CPU wait)</text>
+
+  <!-- ==================== RIGHT PANEL: VOX-02 ==================== -->
+  <rect x="570" y="72" width="526" height="422" rx="10" class="panel" />
+  <text x="586" y="98" class="panel-title">VOX-02 · SOTA GPU Server Streaming</text>
+  <text x="586" y="115" class="panel-sub">Overlapped streaming · Nemotron 3.5 + Sesame CSM-1B</text>
+
+  <!-- Right Grid (x=722 is 0ms, width=350px => 2800ms, so 100ms = 12.5px) -->
+  <g>
+    <line x1="722" y1="132" x2="722" y2="416" class="grid" />
+    <line x1="784.5" y1="132" x2="784.5" y2="416" class="grid" />
+    <line x1="847" y1="132" x2="847" y2="416" class="grid" />
+    <line x1="909.5" y1="132" x2="909.5" y2="416" class="grid" />
+    <line x1="972" y1="132" x2="972" y2="416" class="grid" />
+    <line x1="1034.5" y1="132" x2="1034.5" y2="416" class="grid" />
+    <text x="722" y="432" text-anchor="middle" class="axis">0</text>
+    <text x="784.5" y="432" text-anchor="middle" class="axis">500</text>
+    <text x="847" y="432" text-anchor="middle" class="axis">1000</text>
+    <text x="909.5" y="432" text-anchor="middle" class="axis">1500</text>
+    <text x="972" y="432" text-anchor="middle" class="axis">2000</text>
+    <text x="1034.5" y="432" text-anchor="middle" class="axis">2500 ms</text>
+  </g>
+
+  <!-- Right Stage 1: VAD Silence Endpoint (0..400ms -> x=722..772, w=50) -->
+  <text x="586" y="156" class="stage">1. VAD Endpoint</text>
+  <text x="586" y="170" class="stage-note">Silero v5 (32ms WS)</text>
+  <rect x="722" y="144" width="50" height="24" rx="4" fill="#64748b" />
+  <text x="747" y="160" text-anchor="middle" class="bar-lbl-light">400ms</text>
+
+  <!-- Right Stage 2: STT Nemotron 3.5 Transcribe (400..620ms -> x=772..799.5, w=27.5) -->
+  <text x="586" y="206" class="stage">2. STT (GPU)</text>
+  <text x="586" y="220" class="stage-note">Nemotron 3.5 30B-A4B</text>
+  <rect x="772" y="194" width="27.5" height="24" rx="4" fill="#10b981" />
+  <text x="805" y="210" class="axis">~220ms (live partials while speaking)</text>
+
+  <!-- Right Stage 3: LLM SSE Stream (TTFT 504ms: 620..1124ms -> x=799.5..862.5, w=63; continues streaming in parallel!) -->
+  <text x="586" y="258" class="stage">3. LLM Stream</text>
+  <text x="586" y="272" class="stage-note">SSE (TTFT measured)</text>
+  <rect x="799.5" y="246" width="63" height="24" rx="4" fill="#818cf8" />
+  <text x="831" y="262" text-anchor="middle" class="bar-lbl">504ms</text>
+  <!-- Overlapped remaining token generation -->
+  <rect x="862.5" y="246" width="120" height="24" rx="4" fill="url(#hatch-amber)" stroke="#f59e0b" stroke-width="1" />
+  <text x="922.5" y="262" text-anchor="middle" class="axis">tokens stream in parallel</text>
+
+  <!-- Right Stage 4: Clause Split (58ms measured: 1124..1182ms -> x=862.5..869.75, w=7.25) -->
+  <text x="586" y="308" class="stage">4. Clause Split</text>
+  <text x="586" y="322" class="stage-note">SentenceChunker</text>
+  <rect x="862.5" y="296" width="7.25" height="24" rx="3" fill="#c084fc" />
+  <text x="876" y="312" class="axis">58ms (chunk 0) → TTS queue</text>
+
+  <!-- Right Stage 5: Sesame CSM-1B Streaming TTS (919ms measured to 1st frame: 1182..2101ms -> x=869.75..984.6, w=114.85) -->
+  <text x="586" y="356" class="stage">5. TTS Stream</text>
+  <text x="586" y="370" class="stage-note">Sesame CSM-1B MLX</text>
+  <rect x="869.75" y="344" width="114.85" height="24" rx="4" fill="#14b8a6" />
+  <text x="927" y="360" text-anchor="middle" class="bar-lbl">1st frame 919ms</text>
+  <!-- Overlapped streaming playback + chunk 1 -->
+  <rect x="984.6" y="344" width="87.4" height="24" rx="4" fill="url(#hatch-teal)" stroke="#2dd4bf" stroke-width="1" />
+  <text x="1028" y="360" text-anchor="middle" class="axis">24kHz PCM</text>
+
+  <!-- Right First Audio Marker at 2101ms (speech end) / 1482ms (post-STT) -> x=984.6 -->
+  <line x1="984.6" y1="132" x2="984.6" y2="416" stroke="#2dd4bf" stroke-width="2" />
+  <text x="979" y="143" text-anchor="end" class="callout" fill="#2dd4bf">First Audio</text>
+
+  <!-- Right Summary Box -->
+  <rect x="586" y="444" width="494" height="38" rx="6" fill="#10131a" stroke="#272c38" />
+  <text x="598" y="460" class="callout" fill="#2dd4bf">Post-STT → First Audio: 1,482 ms measured (504 + 58 + 919 ms)</text>
+  <text x="598" y="475" class="callout" fill="#a7f3d0">Speech End → First Audio: ~2,100 ms · SOTA accuracy + zero mid-reply stalls</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="24" y="508" width="1072" height="36" rx="8" fill="#151820" stroke="#272c38" />
+  <rect x="40" y="520" width="14" height="12" rx="2" fill="#14b8a6" />
+  <text x="60" y="530" class="axis">Solid bar = blocking critical path before first audio</text>
+  <rect x="355" y="520" width="14" height="12" rx="2" fill="url(#hatch-teal)" stroke="#2dd4bf" stroke-width="1" />
+  <text x="375" y="530" class="axis">Hatched bar = concurrent streaming work hidden behind live playback</text>
+  <line x1="785" y1="526" x2="803" y2="526" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="811" y="530" class="axis">Dashed line = VOX-01 fast/light CPU tier</text>
+</svg>
