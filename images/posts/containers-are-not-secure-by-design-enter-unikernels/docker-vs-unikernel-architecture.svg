@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Docker Containers vs. Unikernels Architecture Comparison</title>
+  <desc id="desc">Side-by-side architecture diagram comparing Docker containers sharing a host Linux kernel via namespaces and cgroups against Unikraft unikernels compiling the application and minimal library OS into single hardware-isolated VM images.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .col { fill: #151820; stroke: #272c38; stroke-width: 1; }
+      .title { font: 700 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .subtitle { font: 400 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #9ba3b4; }
+      .col-title { font: 700 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .box-title { font: 700 12px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f1eb; }
+      .box-sub { font: 400 11px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #c6cddb; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9ba3b4; }
+      .teal-mono { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5eead4; }
+      .warn-mono { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2956e; }
+      .arrow { stroke: #647087; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#647087" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="500" rx="12" class="bg" />
+  <text x="28" y="34" class="title">Docker Containers vs. Unikernels: Shared Kernel vs. Single-Purpose Image</text>
+  <text x="28" y="54" class="subtitle">Containers isolate user-space processes atop one shared Linux kernel; unikernels compile the app and minimal OS libraries into a standalone VM image.</text>
+
+  <!-- LEFT COLUMN: DOCKER CONTAINERS -->
+  <rect x="24" y="74" width="520" height="404" rx="10" class="col" />
+  <text x="44" y="99" class="col-title">Docker Containers</text>
+  <text x="206" y="99" class="warn-mono">SHARED HOST KERNEL</text>
+
+  <!-- Container A -->
+  <rect x="44" y="116" width="230" height="142" rx="8" fill="#1b1f2a" stroke="#3b4354" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="58" y="136" class="box-title">Container A</text>
+  <rect x="58" y="146" width="202" height="32" rx="5" fill="#232938" stroke="#475066" />
+  <text x="159" y="166" text-anchor="middle" class="box-title">Application A</text>
+  <rect x="58" y="186" width="202" height="36" rx="5" fill="#241c1a" stroke="#7c4a38" />
+  <text x="159" y="208" text-anchor="middle" class="box-sub">Libs, bins, /bin/sh, pkg mgr</text>
+  <text x="159" y="244" text-anchor="middle" class="mono">namespaces · cgroups · seccomp</text>
+
+  <!-- Container B -->
+  <rect x="294" y="116" width="230" height="142" rx="8" fill="#1b1f2a" stroke="#3b4354" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="308" y="136" class="box-title">Container B</text>
+  <rect x="308" y="146" width="202" height="32" rx="5" fill="#232938" stroke="#475066" />
+  <text x="409" y="166" text-anchor="middle" class="box-title">Application B</text>
+  <rect x="308" y="186" width="202" height="36" rx="5" fill="#241c1a" stroke="#7c4a38" />
+  <text x="409" y="208" text-anchor="middle" class="box-sub">Libs, bins, /bin/sh, pkg mgr</text>
+  <text x="409" y="244" text-anchor="middle" class="mono">namespaces · cgroups · seccomp</text>
+
+  <line x1="159" y1="258" x2="159" y2="278" class="arrow" marker-end="url(#arr)" />
+  <line x1="409" y1="258" x2="409" y2="278" class="arrow" marker-end="url(#arr)" />
+
+  <!-- Container Runtime -->
+  <rect x="44" y="282" width="480" height="40" rx="6" fill="#1c212d" stroke="#353d4f" />
+  <text x="284" y="307" text-anchor="middle" class="box-title">Container Runtime (containerd / runc / Docker Engine)</text>
+
+  <!-- Shared Host Kernel -->
+  <rect x="44" y="334" width="480" height="74" rx="6" fill="#241914" stroke="#c87a56" stroke-width="1.2" />
+  <text x="284" y="359" text-anchor="middle" class="box-title">Shared Host Linux Kernel</text>
+  <text x="284" y="379" text-anchor="middle" class="box-sub">300+ syscalls, drivers, filesystems, and network stack shared by all containers</text>
+  <text x="284" y="397" text-anchor="middle" class="warn-mono">BLAST RADIUS: One kernel or runtime escape exposes the entire host</text>
+
+  <!-- Host Hardware -->
+  <rect x="44" y="420" width="480" height="42" rx="6" fill="#11141b" stroke="#2a303e" />
+  <text x="284" y="446" text-anchor="middle" class="mono">HOST HARDWARE (CPU · RAM · NIC)</text>
+
+  <!-- RIGHT COLUMN: UNIKERNELS -->
+  <rect x="576" y="74" width="520" height="404" rx="10" class="col" />
+  <text x="596" y="99" class="col-title">Unikernels (Unikraft)</text>
+  <text x="772" y="99" class="teal-mono">ONE PROCESS, ONE KERNEL</text>
+
+  <!-- Unikernel A -->
+  <rect x="596" y="116" width="230" height="142" rx="8" fill="#132220" stroke="#2dd4bf" stroke-width="1.2" />
+  <text x="610" y="136" class="box-title">Unikernel Image A</text>
+  <rect x="610" y="146" width="202" height="32" rx="5" fill="#1a312e" stroke="#2dd4bf" stroke-opacity="0.6" />
+  <text x="711" y="166" text-anchor="middle" class="box-title">Application A</text>
+  <rect x="610" y="186" width="202" height="36" rx="5" fill="#172a28" stroke="#5eead4" stroke-opacity="0.5" />
+  <text x="711" y="208" text-anchor="middle" class="box-sub">Minimal LibOS (musl · lwIP · virtio)</text>
+  <text x="711" y="244" text-anchor="middle" class="teal-mono">single image · no shell · read-only</text>
+
+  <!-- Unikernel B -->
+  <rect x="846" y="116" width="230" height="142" rx="8" fill="#132220" stroke="#2dd4bf" stroke-width="1.2" />
+  <text x="860" y="136" class="box-title">Unikernel Image B</text>
+  <rect x="860" y="146" width="202" height="32" rx="5" fill="#1a312e" stroke="#2dd4bf" stroke-opacity="0.6" />
+  <text x="961" y="166" text-anchor="middle" class="box-title">Application B</text>
+  <rect x="860" y="186" width="202" height="36" rx="5" fill="#172a28" stroke="#5eead4" stroke-opacity="0.5" />
+  <text x="961" y="208" text-anchor="middle" class="box-sub">Minimal LibOS (musl · lwIP · virtio)</text>
+  <text x="961" y="244" text-anchor="middle" class="teal-mono">single image · no shell · read-only</text>
+
+  <line x1="711" y1="258" x2="711" y2="278" class="arrow" marker-end="url(#arr)" />
+  <line x1="961" y1="258" x2="961" y2="278" class="arrow" marker-end="url(#arr)" />
+
+  <!-- Hypervisor / VMM -->
+  <rect x="596" y="282" width="480" height="40" rx="6" fill="#18292b" stroke="#2dd4bf" stroke-opacity="0.6" />
+  <text x="836" y="307" text-anchor="middle" class="box-title">Hypervisor / VMM (KVM · QEMU · Firecracker · Xen)</text>
+
+  <!-- Hardware Virtualization -->
+  <rect x="596" y="334" width="480" height="74" rx="6" fill="#132220" stroke="#2dd4bf" stroke-width="1.2" />
+  <text x="836" y="359" text-anchor="middle" class="box-title">Hardware Virtualization Boundary (CPU / MMU)</text>
+  <text x="836" y="379" text-anchor="middle" class="box-sub">Each workload boots its own minimal kernel; zero shared syscall surface</text>
+  <text x="836" y="397" text-anchor="middle" class="teal-mono">ISOLATION: Compromising Image A hits a hardware VM boundary</text>
+
+  <!-- Host Hardware -->
+  <rect x="596" y="420" width="480" height="42" rx="6" fill="#11141b" stroke="#2a303e" />
+  <text x="836" y="446" text-anchor="middle" class="mono">HOST HARDWARE (CPU · RAM · NIC)</text>
+</svg>
