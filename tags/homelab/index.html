@@ -21,11 +21,20 @@
 <span class=chrome-kbd>⌘K</span>
 </button>
 <button class=mobile-menu-btn id=btn-mobile-menu type=button aria-label="Toggle Menu" aria-expanded=false>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header><main id=main-content><section class=posts-section style=padding-top:48px><div class=container><div class=section-head><div><div class=section-kicker>TOPIC // #HOMELAB</div><h1 class=section-title>#Homelab</h1><p class=section-desc>6 engineering dispatches tagged with <strong>#Homelab</strong>.</p></div><a class="btn btn-ghost" href=/tags/>← ALL TOPICS</a></div><div class=posts-grid id=posts-grid><article class="sys-card sys-card-interactive corner-ticks post-card" data-tags=hardware,android,3d-printing,homelab,developer-tools,artificial-intelligence data-title="from bricked oneplus 9 to custom desk dashboard: ai unbricking, qwen4 3d printing, and phonebox" data-summary="at the end of my oneplus 6 postmarketos homelab post, i mentioned having a spare oneplus 9 lying around that wasn&amp;rsquo;t booting a postmarketos kernel yet—and that i planned to keep experimenting with it.
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header><main id=main-content><section class=posts-section style=padding-top:48px><div class=container><div class=section-head><div><div class=section-kicker>TOPIC // #HOMELAB</div><h1 class=section-title>#Homelab</h1><p class=section-desc>7 engineering dispatches tagged with <strong>#Homelab</strong>.</p></div><a class="btn btn-ghost" href=/tags/>← ALL TOPICS</a></div><div class=posts-grid id=posts-grid><article class="sys-card sys-card-interactive corner-ticks post-card" data-tags=artificial-intelligence,llm,ninfer,qwen4,rtx-3090,homelab data-title="running qwen4-35b-a3b at full speed on an rtx 3090 with ninfer (256k–512k context)" data-summary="a single rtx 3090 (24 gb vram, 936 gb/s gddr6x) is six years old and still refuses to become obsolete. with the right model architecture and a runtime that respects ampere&amp;rsquo;s (sm_86) memory hierarchy, you can now run qwen4-35b-a3b locally at 256k to 512k context—fast enough to drive real agentic coding loops like claude code, opencode, or cline without touching a cloud api.
+the catch? at 24 gb vram and 32 gb system ram on windows, you have almost zero margin for sloppy memory placement. put one table in the wrong tier and windows starts thrashing the pagefile.
+" data-date=1798589280 data-readtime=7><a class=post-card-link href=/posts/running-qwen4-35b-a3b-rtx-3090-ninfer/><div class=post-card-media><img src=/images/posts/running-qwen4-35b-a3b-rtx-3090-ninfer/cover.jpg alt="Running Qwen4-35B-A3B at Full Speed on an RTX 3090 With NInfer (256k–512k Context)" loading=lazy>
+<span class=post-card-index>LOG // 01</span></div><div class=post-card-body><div class=post-meta-row><span>2026.12.30</span>
+<span>·</span>
+<span class=meta-accent>7 MIN READ</span>
+<span>·</span>
+<span>1286 W</span></div><h3 class=post-card-title>Running Qwen4-35B-A3B at Full Speed on an RTX 3090 With NInfer (256k–512k Context)</h3><p class=post-card-summary>The architecture behind Qwen4-35B-A3B (Gated DeltaNet hybrid attention, MoE, PLE tables, RotorQuant) and two battle-tested NInfer profiles for running 256k–512k agentic workloads on a single RTX 3090 with 32 GB RAM.</p><div class=post-card-footer><div class=post-card-tags><span class=tag-pill>#artificial-intelligence</span>
+<span class=tag-pill>#llm</span>
+<span class=tag-pill>#ninfer</span></div><span class=post-card-arrow>→</span></div></div></a></article><article class="sys-card sys-card-interactive corner-ticks post-card" data-tags=hardware,android,3d-printing,homelab,developer-tools,artificial-intelligence data-title="from bricked oneplus 9 to custom desk dashboard: ai unbricking, qwen4 3d printing, and phonebox" data-summary="at the end of my oneplus 6 postmarketos homelab post, i mentioned having a spare oneplus 9 lying around that wasn&amp;rsquo;t booting a postmarketos kernel yet—and that i planned to keep experimenting with it.
 well, experimenting with low-level kernels and partitions on an a/b android flagship eventually ended the way those experiments often do: with a nicely bricked oneplus 9 (lemonade) sitting dead on my desk.
 rather than writing it off as e-waste, i ended up turning the recovery into a surprisingly fun weekend hardware + ai project:
 " data-date=1796468400 data-readtime=5><a class=post-card-link href=/posts/from-bricked-oneplus-9-to-3d-printed-desk-dashboard/><div class=post-card-media><img src=/images/posts/from-bricked-oneplus-9-to-3d-printed-desk-dashboard/cover.jpg alt="From Bricked OnePlus 9 to Custom Desk Dashboard: AI Unbricking, Qwen4 3D Printing, and PhoneBox" loading=lazy>
-<span class=post-card-index>LOG // 01</span></div><div class=post-card-body><div class=post-meta-row><span>2026.12.05</span>
+<span class=post-card-index>LOG // 02</span></div><div class=post-card-body><div class=post-meta-row><span>2026.12.05</span>
 <span>·</span>
 <span class=meta-accent>5 MIN READ</span>
 <span>·</span>
@@ -35,7 +44,7 @@ rather than writing it off as e-waste, i ended up turning the recovery into a su
 using an hp workstation z2 mini g3 equipped with an intel core i7–7700, 16gb of ram, and an nvidia quadro m620 with just 2gb of vram, i explored how far modern quantized language models can be pushed using llama.cpp.
 the results were surprisingly practical. through careful vram management, aggressive quantization, and targeted runtime tuning, the system successfully ran models up to 2 billion parameters entirely locally, achieving up to 30 tokens per second while maintaining enough system resources for other homelab workloads.
 " data-date=1787900463 data-readtime=6><a class=post-card-link href=/posts/running-modern-llms-on-a-2gb-gpu/><div class=post-card-media><img src=/images/posts/running-modern-llms-on-a-2gb-gpu/img-01.jpg alt="Running Modern LLMs on a 2GB GPU" loading=lazy>
-<span class=post-card-index>LOG // 02</span></div><div class=post-card-body><div class=post-meta-row><span>2026.08.28</span>
+<span class=post-card-index>LOG // 03</span></div><div class=post-card-body><div class=post-meta-row><span>2026.08.28</span>
 <span>·</span>
 <span class=meta-accent>6 MIN READ</span>
 <span>·</span>
@@ -45,7 +54,7 @@ the results were surprisingly practical. through careful vram management, aggres
 instead of buying another single-board computer, i looked at what was sitting in a drawer: an old oneplus 6.
 on paper, a retired flagship phone destroys most budget sbcs. the oneplus 6 packs an 8-core qualcomm snapdragon 845 (arm64), fast ufs storage, plenty of ram, and—most importantly—excellent mainline linux support through postmarketos.
 " data-date=1765533600 data-readtime=7><a class=post-card-link href=/posts/oneplus-6-postmarketos-homelab/><div class=post-card-media><img src=/images/posts/oneplus-6-postmarketos-homelab/cover.jpg alt="Turning an Old OnePlus 6 Into a Silent, Low-Power Homelab with postmarketOS" loading=lazy>
-<span class=post-card-index>LOG // 03</span></div><div class=post-card-body><div class=post-meta-row><span>2025.12.12</span>
+<span class=post-card-index>LOG // 04</span></div><div class=post-card-body><div class=post-meta-row><span>2025.12.12</span>
 <span>·</span>
 <span class=meta-accent>7 MIN READ</span>
 <span>·</span>
@@ -54,7 +63,7 @@ on paper, a retired flagship phone destroys most budget sbcs. the oneplus 6 pack
 <span class=tag-pill>#postmarketos</span></div><span class=post-card-arrow>→</span></div></div></a></article><article class="sys-card sys-card-interactive corner-ticks post-card" data-tags=homelab,self-hosting,linux,media data-title="ditch that netflix subscription" data-summary="are you tired of managing multiple subscriptions for streaming services like netflix, amazon prime video, and disney+? with the rise of so many streaming platforms, it can be difficult to keep track of which ones you’re subscribed to and how much you’re spending each month.
 wouldn’t be better to have all in one place? wouldn’t be better to watch always in full resolution? wouldn’t be better to have it locally so you don’t rely on an internet connection?
 " data-date=1683981521 data-readtime=10><a class=post-card-link href=/posts/ditch-that-netflix-subscription/><div class=post-card-media><img src=/images/posts/ditch-that-netflix-subscription/img-01.jpg alt="Ditch that Netflix subscription" loading=lazy>
-<span class=post-card-index>LOG // 04</span></div><div class=post-card-body><div class=post-meta-row><span>2023.05.13</span>
+<span class=post-card-index>LOG // 05</span></div><div class=post-card-body><div class=post-meta-row><span>2023.05.13</span>
 <span>·</span>
 <span class=meta-accent>10 MIN READ</span>
 <span>·</span>
@@ -65,7 +74,7 @@ disclosure: by modifying your tvs software you run the risk of bricking or damag
 enable developer menu open your tv’s settings.
 scroll down and select device preferences.
 " data-date=1683396579 data-readtime=3><a class=post-card-link href=/posts/make-your-android-tv-faster/><div class=post-card-media><img src=/images/posts/make-your-android-tv-faster/img-01.jpg alt="Make your Android TV faster" loading=lazy>
-<span class=post-card-index>LOG // 05</span></div><div class=post-card-body><div class=post-meta-row><span>2023.05.06</span>
+<span class=post-card-index>LOG // 06</span></div><div class=post-card-body><div class=post-meta-row><span>2023.05.06</span>
 <span>·</span>
 <span class=meta-accent>3 MIN READ</span>
 <span>·</span>
@@ -75,7 +84,7 @@ scroll down and select device preferences.
 related: esp32
 rainmaker rainmaker running on android this is where it gets interesting, expressif provides a cloud platform (that is a mobile app and a cloud service) that we can use for free to integrate our esp chips with home automation providers as amazon alexa, google home, apple homekit or ifttt really easy.
 " data-date=1612738365 data-readtime=3><a class=post-card-link href=/posts/home-automation-with-esp32/><div class=post-card-media><img src=/images/posts/home-automation-with-esp32/img-01.jpg alt="Home automation with ESP32" loading=lazy>
-<span class=post-card-index>LOG // 06</span></div><div class=post-card-body><div class=post-meta-row><span>2021.02.07</span>
+<span class=post-card-index>LOG // 07</span></div><div class=post-card-body><div class=post-meta-row><span>2021.02.07</span>
 <span>·</span>
 <span class=meta-accent>3 MIN READ</span>
 <span>·</span>
@@ -88,4 +97,4 @@ rainmaker rainmaker running on android this is where it gets interesting, expres
 <span>ZERO TRACKERS · STATIC ARCHITECTURE</span></div></div></footer><div class=cmd-backdrop id=cmd-backdrop role=dialog aria-modal=true aria-labelledby=cmd-input aria-hidden=true><div class=cmd-modal><div class=cmd-input-wrap><span style=color:var(--accent);font-family:var(--font-mono);font-weight:700>⌘</span>
 <input type=text class=cmd-input id=cmd-input placeholder="Search articles, tags, or run commands (theme, grid, sound)..." autocomplete=off spellcheck=false>
 <span class=chrome-kbd>ESC</span></div><div class=cmd-results id=cmd-results></div><div class=cmd-footer><span>↑↓ NAVIGATE · ↵ EXECUTE</span>
-<span id=cmd-count>READY</span></div></div></div><div class=lightbox id=lightbox role=dialog aria-modal=true aria-hidden=true><div><img id=lightbox-img src alt><div class=lightbox-caption id=lightbox-caption></div></div></div><div class=toast id=toast role=status aria-live=polite></div><script>window.__SITE_CONFIG__={indexURL:"/index.json",baseURL:"/",postsCount:30}</script><script src=/js/backdrop.min.25b90f419af1fb60085f11123155a9f1e375ea477c4fb3b7e94e9bf21b3b3852.js integrity="sha256-JbkPQZrx+2AIXxESMVWp8eN16kd8T7O36U6b8hs7OFI=" defer></script><script src=/js/app.min.6d3c53982e86ce69ecc801a1d59c9a2f8ac20518aff4aa192d36c6750837a2ff.js integrity="sha256-bTxTmC6GzmnsyAGh1ZyaL4rCBRiv9KoZLTbGdQg3ov8=" defer></script></body></html>
+<span id=cmd-count>READY</span></div></div></div><div class=lightbox id=lightbox role=dialog aria-modal=true aria-hidden=true><div><img id=lightbox-img src alt><div class=lightbox-caption id=lightbox-caption></div></div></div><div class=toast id=toast role=status aria-live=polite></div><script>window.__SITE_CONFIG__={indexURL:"/index.json",baseURL:"/",postsCount:31}</script><script src=/js/backdrop.min.25b90f419af1fb60085f11123155a9f1e375ea477c4fb3b7e94e9bf21b3b3852.js integrity="sha256-JbkPQZrx+2AIXxESMVWp8eN16kd8T7O36U6b8hs7OFI=" defer></script><script src=/js/app.min.6d3c53982e86ce69ecc801a1d59c9a2f8ac20518aff4aa192d36c6750837a2ff.js integrity="sha256-bTxTmC6GzmnsyAGh1ZyaL4rCBRiv9KoZLTbGdQg3ov8=" defer></script></body></html>
